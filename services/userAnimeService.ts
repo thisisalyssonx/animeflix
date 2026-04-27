@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabaseClient";
+import { getSupabase } from "../lib/supabaseClient";
 import { Anime, UserAnimeData, WatchStatus } from "../types/anime";
 
 const DEVICE_ID_KEY = "animeflix_device_id";
@@ -26,7 +26,7 @@ export const userAnimeService = {
     const deviceId = getDeviceId();
     if (!deviceId) return null;
 
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase()
       .from("user_anime_data")
       .select("*")
       .eq("device_id", deviceId)
@@ -44,7 +44,7 @@ export const userAnimeService = {
     const deviceId = getDeviceId();
     if (!deviceId) return [];
 
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase()
       .from("user_anime_data")
       .select("*")
       .eq("device_id", deviceId)
@@ -76,7 +76,7 @@ export const userAnimeService = {
       updated_at: new Date().toISOString(),
     };
 
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase()
       .from("user_anime_data")
       .upsert(payload, { onConflict: "device_id,anime_id" })
       .select()
