@@ -1,14 +1,26 @@
 import { FetchAnimesResponse } from "../types/anime";
 
-// Usando variáveis de ambiente públicas do Next.js
 const API_KEY = process.env.NEXT_PUBLIC_RAPIDAPI_KEY || "";
 const API_HOST = process.env.NEXT_PUBLIC_RAPIDAPI_HOST || "";
 const BASE_URL = `https://${API_HOST}/anime`;
 
 export const animeService = {
-  fetchAnimes: async (page: number, size: number): Promise<FetchAnimesResponse> => {
+  fetchAnimes: async (
+    page: number,
+    size: number,
+    search?: string
+  ): Promise<FetchAnimesResponse> => {
     try {
-      const response = await fetch(`${BASE_URL}?page=${page}&size=${size}`, {
+      const params = new URLSearchParams({
+        page: String(page),
+        size: String(size),
+      });
+
+      if (search && search.trim()) {
+        params.set("search", search.trim());
+      }
+
+      const response = await fetch(`${BASE_URL}?${params.toString()}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
